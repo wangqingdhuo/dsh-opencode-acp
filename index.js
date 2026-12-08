@@ -52,17 +52,18 @@ const DEFAULT_MODEL = 'opencode/deepseek-v4.1-flash-free'
  * button) and from opencode's own recent/favourite state. Keep this roughly
  * current so a fresh install is usable before the first refresh. */
 const FALLBACK_MODELS = [
-  'opencode/crouton-alpha-free',
-  'opencode/pulse-alpha-free',
   'opencode/deepseek-v4.1-flash-free',
-  'opencode/glm-5.3-flash-free',
-  'opencode/mimo-v2.6-flash-free',
   'opencode/flint-40b-free',
+  'opencode/hy4-flash-free',
+  'opencode/iceman-free',
+  'opencode/mimo-v2.6-flash-free',
   'opencode/nemotron-3.5-lightning-free',
   'opencode/nemotron-3.5-super-vl-free',
-  'opencode/beam-free',
+  'opencode/seaglass-alpha-free',
+  'opencode/subq-savant-1.4-free',
+  'opencode/tidepool-alpha-free',
+  'opencode/tinsel-alpha-free',
   'opencode-go/iceman-contributor-free',
-  'opencode-go/beam-free',
 ]
 const DEFAULT_SETTINGS = {
   model: DEFAULT_MODEL,

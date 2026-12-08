@@ -27,7 +27,8 @@ opencode，由它用**自己的模型、工具和免费额度**干活，只把�
 | | |
 |---|---|
 | DeepSeek Harness | `>=0.2.1-rc.1 <0.3.0`（写在 `engines.dsh` 里，不匹配会拒绝安装） |
-| opencode | v2，带 `acp` 子命令（`opencode --version`、`opencode acp --help` 能跑） |
+| opencode | v2，带 `acp` 子命令（`opencode --version`、`opencode acp --help` 能跑）；已在 v2.4.5 上验证 |
+| 已验证组合 | DSH 0.2.2-rc.5 · opencode 2.4.5 |
 | opencode 登录 | 已登录（`opencode auth login`）；子进程复用它，包括免费模型 |
 
 ## 安装

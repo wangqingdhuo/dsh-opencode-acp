@@ -38,7 +38,8 @@ token usage.
 | | |
 |---|---|
 | DeepSeek Harness | `>=0.2.1-rc.1 <0.3.0` (declared as `engines.dsh`; install refuses other versions) |
-| opencode | v2 with the `acp` subcommand (`opencode --version`, `opencode acp --help`) |
+| opencode | v2 with the `acp` subcommand (`opencode --version`, `opencode acp --help`); verified against v2.4.5 |
+| verified with | DSH 0.2.2-rc.5 · opencode 2.4.5 |
 | opencode auth | already logged in (`opencode auth login`); the child reuses your login and free models |
 
 ## Install
