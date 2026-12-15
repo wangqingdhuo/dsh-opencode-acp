@@ -37,9 +37,9 @@ token usage.
 
 | | |
 |---|---|
-| DeepSeek Harness | `>=0.2.1-rc.1 <0.3.0` (declared as `engines.dsh`; install refuses other versions) |
+| DeepSeek Harness | `>=0.2.1-rc.1 <0.4.0` (declared as `engines.dsh`; install refuses other versions) |
 | opencode | v2 with the `acp` subcommand (`opencode --version`, `opencode acp --help`); verified against v2.4.5 |
-| verified with | DSH 0.2.2-rc.5 · opencode 2.4.5 |
+| verified with | DSH 0.3.0-rc.2 · DSH 0.2.2-rc.5 · opencode 2.4.5 |
 | opencode auth | already logged in (`opencode auth login`); the child reuses your login and free models |
 
 ## Install
@@ -115,13 +115,15 @@ DSH agent ── subagent_opencode ──► ctx.subagents ──► dsh-opencod
 | Delegation fails with `category: free-limit` | opencode's free tier is exhausted for the account. Click **测试模型** to see which model works now, or connect a provider in opencode. |
 | Delegation fails with `category: provider.internal` + `Authentication required` | that model's provider is not logged in on the opencode side: run `opencode auth login`, or pick another model |
 | Delegation fails with `category: provider.internal` + `Model is unavailable` | that model's endpoint is down right now; pick another one |
-| The settings page shows a read error or is blank | the Host could not register `/.dsh-opencode-acp/*`. Restart DSH; if it persists, check that the bundle is enabled in Plugins. |
+| The settings page shows a read error or is blank | either the Host did not register `/.dsh-opencode-acp/*`, or the request lost its Harness session (HTTP 401). Reload the page from the app window, then restart DSH; if it persists, check that the bundle is enabled in Plugins. |
 | `卡住` on a delegation that never returns | fixed in 0.3.0: a child that dies mid-request now fails the run instead of leaving it pending |
 | Windows: `EPERM ... rename ... state.json` from another plugin | two DSH instances writing the same profile state. Quit from the tray and start once. |
 
-The `/.dsh-opencode-acp/*` routes are **unauthenticated by design** and reachable from any process on
-this machine (localhost only). Run history and settings are stored as plain JSON under
-`$DSH_HOME/opencode-acp/`; treat that directory as sensitive as your shell history.
+The `/.dsh-opencode-acp/*` routes require the Harness session, the DSH 0.3 default for a registered
+route: the settings page is same-origin and rides the session cookie (Desktop) or token (browser). A
+plain `curl` from a terminal therefore answers 401, which is expected. Run history and settings are
+stored as plain JSON under `$DSH_HOME/opencode-acp/`; treat that directory as sensitive as your shell
+history.
 
 ## Limits
 

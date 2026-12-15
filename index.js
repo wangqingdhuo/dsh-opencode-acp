@@ -1154,6 +1154,10 @@ function registerRoutes(ctx, store, state) {
   return webServer.register({
     kind: 'prefix',
     path: ROUTE_PREFIX,
+    /* DSH 0.3.0 defaults a route to authenticated access; state it so a future
+     * default cannot quietly expose run history. The settings page is same-origin
+     * and rides the Harness session cookie/token. */
+    auth: 'required',
     handler: async (req, res) => {
       const url = new URL(req.url ?? '/', 'http://localhost')
       const route = url.pathname
